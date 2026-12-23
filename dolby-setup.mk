@@ -63,6 +63,11 @@ PRODUCT_VENDOR_PROPERTIES +=  \
     persist.log.tag.DisplayManagementConfig=S
 endif
 
-# Media codecs (Includes Dolby Audio & Vision codecs)
+# Media codecs
+ifeq ($(TARGET_SUPPORTS_DOVI),true)
 PRODUCT_COPY_FILES += \
     $(DOLBY_PATH)/media/media_codecs_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby.xml
+else ifeq ($(TARGET_SUPPORTS_DOLBY_CODECS),true)
+PRODUCT_COPY_FILES += \
+    $(DOLBY_PATH)/media/media_codecs_vendor_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_dolby.xml
+endif
